@@ -9,6 +9,6 @@ const transport = nodemailer.createTransport({
   }
 });
 
-export const sendEmail = async (option) => {
+export const sendMail = async (option) => {
   return transport.sendMail(option);
 };
