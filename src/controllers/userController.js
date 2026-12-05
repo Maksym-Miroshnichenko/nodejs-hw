@@ -13,12 +13,12 @@ export const updateUserAvatar = async (req, res) => {
   const updatedUser = await User.findOneAndUpdate(
     { _id: user._id },
     { avatar: result.secure_url },
-    { new: true },
+    { returnDocument: 'after' },
   );
 
   if (!updatedUser) {
     throw createHttpError(404, 'User not found.');
   }
 
-  res.status(200).json({ avatarURL: updatedUser.avatar });
+  res.status(200).json({ url: updatedUser.avatar });
 };
